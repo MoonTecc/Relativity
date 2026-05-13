@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relativity</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #050816;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(0,255,255,0.12), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(0,100,255,0.12), transparent 35%);
+      z-index: -2;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: -1;
+      mask-image: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    }
+
+    nav {
+      width: 100%;
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(5, 8, 22, 0.6);
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: cyan;
+      letter-spacing: 4px;
+      text-shadow: 0 0 15px cyan;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 35px;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #d6d6d6;
+      transition: 0.3s;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: cyan;
+      text-shadow: 0 0 10px cyan;
+    }
+
+    .launch-btn {
+      padding: 12px 25px;
+      background: cyan;
+      border: none;
+      border-radius: 14px;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 25px rgba(0,255,255,0.4);
+    }
+
+    .launch-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 40px rgba(0,255,255,0.8);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 10%;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 950px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid rgba(0,255,255,0.3);
+      background: rgba(0,255,255,0.08);
+      border-radius: 100px;
+      color: cyan;
+      margin-bottom: 30px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 5.5rem;
+      line-height: 1.1;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 span {
+      color: cyan;
+      text-shadow: 0 0 25px cyan;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #c6c6c6;
+      line-height: 1.8;
+      max-width: 780px;
+      margin: auto;
+    }
+
+    .hero-buttons {
+      margin-top: 45px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      padding: 16px 35px;
+      border-radius: 18px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+      font-weight: 600;
+    }
+
+    .primary-btn {
+      background: cyan;
+      color: black;
+      border: none;
+      box-shadow: 0 0 35px rgba(0,255,255,0.5);
+    }
+
+    .primary-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      backdrop-filter: blur(10px);
+    }
+
+    .secondary-btn:hover {
+      border-color: cyan;
+      color: cyan;
+      box-shadow: 0 0 20px rgba(0,255,255,0.3);
+    }
+
+    .preview-box {
+      margin-top: 80px;
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 30px;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 60px rgba(0,255,255,0.08);
+    }
+
+    .preview-topbar {
+      display: flex;
+      gap: 10px;
+      padding: 18px 25px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(0,0,0,0.2);
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .red { background: #ff5f57; }
+    .yellow { background: #ffbd2e; }
+    .green { background: #28ca42; }
+
+    .preview-body {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .preview-left,
+    .preview-right {
+      padding: 50px;
+    }
+
+    .preview-left {
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .preview-left h2 {
+      font-size: 2.5rem;
+      color: cyan;
+      margin-bottom: 25px;
+    }
+
+    .feature-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 15px;
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,255,255,0.3);
+    }
+
+    .center-logo {
+      height: 100%;
+      min-height: 350px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, rgba(0,255,255,0.12), rgba(0,100,255,0.06));
+      border: 1px solid rgba(0,255,255,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .center-logo h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 4rem;
+      color: cyan;
+      text-shadow: 0 0 25px cyan;
+    }
+
+    .center-logo p {
+      margin-top: 15px;
+      letter-spacing: 8px;
+      color: #d0d0d0;
+      font-size: 0.85rem;
+    }
+
+    section {
+      padding: 120px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+    }
+
+    .section-title p {
+      color: #b8b8b8;
+      font-size: 1.1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      padding: 35px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      transition: 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(0,255,255,0.3);
+      box-shadow: 0 0 40px rgba(0,255,255,0.12);
+    }
+
+    .card-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: rgba(0,255,255,0.12);
+      border: 1px solid rgba(0,255,255,0.2);
+      margin-bottom: 25px;
+    }
+
+    .card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 18px;
+      color: cyan;
+    }
+
+    .card p {
+      color: #c7c7c7;
+      line-height: 1.8;
+    }
+
+    .about-box {
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+      padding: 60px;
+      border-radius: 35px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(25px);
+    }
+
+    .about-box p {
+      margin-top: 25px;
+      line-height: 2;
+      color: #d0d0d0;
+      font-size: 1.1rem;
+    }
+
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .security-box {
+      padding: 40px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(0,255,255,0.08), rgba(0,100,255,0.05));
+      border: 1px solid rgba(0,255,255,0.15);
+      backdrop-filter: blur(20px);
+    }
+
+    .security-item {
+      padding: 18px;
+      margin-bottom: 15px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta-box {
+      max-width: 1000px;
+      margin: auto;
+      padding: 80px 50px;
+      border-radius: 40px;
+      background: linear-gradient(135deg, rgba(0,255,255,0.1), rgba(0,100,255,0.05));
+      border: 1px solid rgba(0,255,255,0.2);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 80px rgba(0,255,255,0.08);
+    }
+
+    .cta h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 4rem;
+      margin-bottom: 25px;
+    }
+
+    .cta p {
+      color: #d0d0d0;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #8d8d8d;
+      background: rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 3.2rem;
+      }
+
+      .section-title h2,
+      .cta h2 {
+        font-size: 2.5rem;
+      }
+
+      .preview-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .preview-left,
+      .preview-right {
+        padding: 35px;
+      }
+
+      .center-logo h2 {
+        font-size: 2.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid-bg"></div>
+
+  <nav>
+    <div class="logo">RELATIVITY</div>
+
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#security">Security</a></li>
+    </ul>
+
+    <button class="launch-btn">Launch</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+
+      <div class="tag">
+        AI Powered Remote Interaction System
+      </div>
+
+      <h1>
+        Control Systems <br>
+        <span>Across Reality</span>
+      </h1>
+
+      <p>
+        Relativity is a futuristic remote interaction platform designed for
+        ultra-fast communication, live control, AI integration, and immersive
+        real-time device management.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="primary-btn">Start Now</button>
+        <button class="secondary-btn">Explore Features</button>
+      </div>
+
+      <div class="preview-box">
+
+        <div class="preview-topbar">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+
+        <div class="preview-body">
+
+          <div class="preview-left">
+            <h2>Live Remote Session</h2>
+
+            <div class="feature-card">
+              Ultra Low Latency Streaming
+            </div>
+
+            <div class="feature-card">
+              Real-Time Input Synchronization
+            </div>
+
+            <div class="feature-card">
+              AI Assisted Device Control
+            </div>
+          </div>
+
+          <div class="preview-right">
+            <div class="center-logo">
+              <h2>RELATIVITY</h2>
+              <p>CONNECT • CONTROL • TRANSCEND</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="features">
+
+    <div class="section-title">
+      <h2>Core Features</h2>
+      <p>
+        Advanced systems built for futuristic interaction.
+      </p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="card">
+        <div class="card-icon" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">📡</div>
+        <h3>Remote Streaming</h3>
+        <p>
+          Stream systems with ultra-smooth live visuals and responsive control.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🤖</div>
+        <h3>AI Integration</h3>
+        <p>
+          Intelligent automation systems designed for smart interactions.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🌐</div>
+        <h3>Cross Platform</h3>
+        <p>
+          Connect desktop, mobile, and embedded systems together seamlessly.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🔒</div>
+        <h3>Security Layer</h3>
+        <p>
+          Encrypted communication and protected remote sessions.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🖥️</div>
+        <h3>Modern Interface</h3>
+        <p>
+          Futuristic UI with advanced glassmorphism styling.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">⚡</div>
+        <h3>Expandable System</h3>
+        <p>
+          Designed for plugins, AI modules, and future integrations.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="about">
+
+    <div class="about-box">
+      <div class="section-title">
+        <h2>What Is Relativity?</h2>
+      </div>
+
+      <p>
+        Relativity combines AI, real-time streaming, futuristic networking,
+        and responsive remote control into one intelligent ecosystem.
+        The platform is designed to make remote interaction feel instant,
+        immersive, and powerful.
+      </p>
+    </div>
+
+  </section>
+
+  <section id="security">
+
+    <div class="security-grid">
+
+      <div>
+        <div class="section-title" style="text-align:left; margin-bottom:30px;">
+          <h2>
+            Secure By Design
+          </h2>
+        </div>
+
+        <p style="color:#c8c8c8; line-height:2; font-size:1.1rem;">
+          Every Relativity session is built with performance and protection in mind.
+          Smart routing, encrypted communication, and secure authentication create
+          a futuristic remote control experience.
+        </p>
+      </div>
+
+      <div class="security-box">
+
+        <div class="security-item">
+          End-to-End Encryption
+        </div>
+
+        <div class="security-item">
+          Smart Connection Routing
+        </div>
+
+        <div class="security-item">
+          Real-Time Session Monitoring
+        </div>
+
+        <div class="security-item">
+          Device Authentication System
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="cta">
+
+    <div class="cta-box">
+      <h2>
+        Enter The Future
+      </h2>
+
+      <p>
+        Relativity merges intelligent control systems, AI interaction,
+        and real-time networking into a next-generation ecosystem.
+      </p>
+
+      <div style="margin-top:40px;">
+        <button class="primary-btn">
+          Launch Relativity
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Relativity • Intelligent Remote Interaction Platform
+  </footer>
+
+</body>
+</html>
